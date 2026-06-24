@@ -1,22 +1,22 @@
-importar { Terminal } desde '@es-js/terminal'
+importar { Terminal } desde "@es-js/terminal"
 
-asincrono funcion inicio() {
-	Terminal.limpiar()
+import {validarSecreto} from 'https://desarrollo-aplicaciones.vercel.app/2024/code/validar-secreto.js';
+import {obtenerJson} from 'https://desarrollo-aplicaciones.vercel.app/2024/code/obtener-json.js';
 
-	Terminal.escribir('Ingresa un valor:')
+const dni = '44294818';
 
-	const resultado = esperar Terminal.leer()
+Terminal.escribir('Hola, ingresa palabra secreta');
 
-	Terminal.escribir({
-		Resultado: resultado,
-		Tipo: tipoDe resultado,
-	})
+const palabraSecreta = await Terminal.leer();
 
-	Terminal.escribir('Presiona ENTER para volver a iniciar')
+console.log(palabraSecreta);
 
-	esperar Terminal.leerEnter()
-
-	esperar inicio()
+if (await validarSecreto(dni, palabraSecreta)) {
+    const dolarBlue = await obtenerJson('https://dolarapi.com/v1/dolares/blue');
+    
+    Terminal.escribir('Cotización del dolar blue:');
+    Terminal.escribir('Valor de compra: $' + dolarBlue.compra);
+    Terminal.escribir('Valor de venta: $' + dolarBlue.venta);
+} else {
+    Terminal.escribir('La Palabra Secreta es incorrecta');
 }
-
-inicio()
